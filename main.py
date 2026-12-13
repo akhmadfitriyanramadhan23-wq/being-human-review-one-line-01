@@ -1,19 +1,21 @@
-# Being-human product review: dead battery, rain knees, fridge mission forgotten.
-import os
+"""Two stars for the human model: battery, knees, fridge amnesia."""
 
-ENTRY = 'Battery dead by 3 p.m., knees forecast rain, and I opened fridge with no memory of the mission — would not buy again: ★★☆☆☆'
+from pathlib import Path as _P
+
+_VERDICT = 'Battery dead by 3 p.m., knees forecast rain, and I opened fridge with no memory of the mission — would not buy again: ★★☆☆☆'
+_TARGET = _P("/output/entry.txt")
 
 
-def main():
+def _deliver():
+    """Write the verdict where the harness looks, else beside the script."""
     try:
-        os.makedirs("/output", exist_ok=True)
-        with open("/output/entry.txt", "w", encoding="utf-8") as f:
-            f.write(ENTRY)
+        _TARGET.parent.mkdir(parents=True, exist_ok=True)
+        _TARGET.write_text(_VERDICT, encoding="utf-8")
     except OSError:
-        with open("entry.txt", "w", encoding="utf-8") as f:
-            f.write(ENTRY)
-    print(ENTRY)
+        _P("entry.txt").write_text(_VERDICT, encoding="utf-8")
+    assert _VERDICT.endswith("★★☆☆☆"), "star rating drifted"
+    print(_VERDICT)
 
 
 if __name__ == "__main__":
-    main()
+    _deliver()
